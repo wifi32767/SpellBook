@@ -1,0 +1,113 @@
+baseURL: https://example.docsy.dev
+title: wifi的魔法书
+description: 术式与道具
+contentDir: content
+defaultContentLanguage: zh
+defaultContentLanguageInSubdir: false
+enableMissingTranslationPlaceholders: true
+enableRobotsTXT: false
+enableGitInfo: true
+
+taxonomies:
+  spell_tag: spell_tags
+  level: level
+  article_tag: article_tags
+
+pygmentsCodeFences: true
+pygmentsUseClasses: false
+pygmentsUseClassic: false
+pygmentsStyle: tango
+
+mediaTypes:
+  text/redirects:
+    delimiter: ''
+
+outputFormats:
+  redirects:
+    baseName: _redirects
+    isPlainText: true
+    mediaType: text/redirects
+    root: true
+
+permalinks:
+  blog: /:section/:year/:month/:day/:slugorcontentbasename
+
+imaging:
+  resampleFilter: CatmullRom
+  quality: 75
+  anchor: smart
+
+languages:
+  zh:
+    languageName: 中文
+    title: wifi的魔法书
+    params:
+      description: 术式与道具
+
+markup:
+  goldmark:
+    parser:
+      attribute:
+        block: true
+    renderer:
+      unsafe: true
+  highlight:
+    style: tango
+    noClasses: false
+
+params:
+  sidebar_menu_sort: date
+  taxonomy:
+    taxonomyCloud: []
+    taxonomyCloudTitle: []
+    taxonomyPageHeader: []
+
+  privacy_policy: https://policies.google.com/privacy
+  version_menu: Releases
+  archived_version: false
+  version: 0.15.1-dev
+  github_branch: main
+  offlineSearch: true
+  prism_syntax_highlighting: false
+
+  copyright:
+    authors: >-
+      Docsy Authors | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+    from_year: 2018
+    to_year: present
+
+  ui:
+    breadcrumb_disable: false
+    navbar_logo: true
+    navbar_translucent_over_cover_disable: false
+    sidebar_menu_foldable: true
+    sidebar_menu_compact: false
+    sidebar_search_disable: false
+    showLightDarkModeMenu: true
+    feedback:
+      enable: false
+    readingtime:
+      enable: false
+
+  mainBranchPreviewURL: https://main--goldydocs.netlify.app/
+  btn-lg: class="btn btn-lg btn-{1}" role="button"
+  FA: <i class="fa-{1} fa-{2} text-{3} px-1"></i>
+
+security:
+  funcs:
+    getenv:
+      - ^(BRANCH|BUILD_ID|COMMIT_REF|CONTEXT|DEPLOY_ID|NETLIFY|PULL_REQUEST|REVIEW_ID)$
+
+module:
+  hugoVersion:
+    extended: true
+    min: 0.157.0
+  imports:
+    - path: github.com/google/docsy/theme
+      disable: false
+
+menu:
+  main:
+    - name: 首页
+      url: /
+      weight: 1

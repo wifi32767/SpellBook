@@ -1,0 +1,67 @@
+{{- $page := .page -}}
+
+{{- if $page.Params.medias -}}
+  <div class="relation-tags mt-4">
+    <p class="text-muted">载体</p>
+    <div class="flex flex-wrap gap-2">
+      {{- /* 处理 medias 可能是单个值或数组 */ -}}
+      {{- $medias := $page.Params.medias -}}
+      {{- if not (reflect.IsSlice $medias) -}}
+        {{- $medias = slice $medias -}}
+      {{- end -}}
+      {{- range $medias -}}
+        {{- $name := . -}}
+        {{- $link := printf "/medias/%s/" ($name | urlize) -}}
+        <a href="{{ $link }}" class="badge bg-primary text-white">
+          {{ $name }}
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}
+
+{{- if $page.Params.original_works -}}
+  <div class="relation-tags mt-4">
+    <p class="text-muted">原作</p>
+    <div class="flex flex-wrap gap-2">
+      {{- range $page.Params.original_works -}}
+        {{- $name := . -}}
+        {{- $targetPage := $page.Site.GetPage "title" $name -}}
+        {{- $link := "" -}}
+        {{- if $targetPage -}}
+          {{- $link = $targetPage.RelPermalink -}}
+        {{- else -}}
+          {{- $link = printf "/works/%s/" ($name | urlize) -}}
+        {{- end -}}
+        <a href="{{ $link }}" 
+           class="badge bg-secondary text-white {{ if not $targetPage }}opacity-60{{ end }}"
+           {{- if not $targetPage }}title="该页面暂未建立"{{ end -}}>
+          {{ $name }}
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}
+
+{{- if $page.Params.related_works -}}
+  <div class="relation-tags mt-4">
+    <p class="text-muted">相关作品</p>
+    <div class="flex flex-wrap gap-2">
+      {{- range $page.Params.related_works -}}
+        {{- $name := . -}}
+        {{- $targetPage := $page.Site.GetPage "title" $name -}}
+        {{- $link := "" -}}
+        {{- if $targetPage -}}
+          {{- $link = $targetPage.RelPermalink -}}
+        {{- else -}}
+          {{- $link = printf "/works/%s/" ($name | urlize) -}}
+        {{- end -}}
+        <a href="{{ $link }}" 
+           class="badge bg-info text-white {{ if not $targetPage }}opacity-60{{ end }}"
+           {{- if not $targetPage }}title="该页面暂未建立"{{ end -}}>
+          {{ $name }}
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}

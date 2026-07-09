@@ -1,0 +1,53 @@
+/*
+Project-specific styles. For details, see:
+https://www.docsy.dev/docs/content/lookandfeel/#project-style-files
+*/
+
+// Dark mode enhancements
+@import 'td/color-adjustments-dark';
+@import 'td/code-dark';
+@import 'td/gcs-search-dark';
+@import 'td/extra/buttons';
+@import 'td/extra/main-container';
+
+// Example of color tuning
+
+.td-box--primary {
+  // TODO: rework the td-box--* classes so that they don't override `color`;
+  // otherwise we can't use Bootstrap's CSS variables:
+  // --bs-link-color: $color !important;
+  // --bs-link-color-rgb: red !important;
+  a {
+    color: tint-color($primary, 80%) !important;
+  }
+}
+
+.relation-tags {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.tag-link {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 2rem;
+  background-color: #e9ecef;
+  color: #495057;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.tag-link:hover {
+  background-color: #dee2e6;
+  text-decoration: none;
+}
+.missing-tag {
+  background-color: #f8f9fa;
+  color: #adb5bd;
+  border: 1px dashed #ced4da;
+}
+.missing-tag:hover {
+  background-color: #e9ecef;
+  color: #6c757d;
+}

@@ -1,0 +1,5 @@
+{
+  "hugoVersion": "0.158.0",
+  "buildCommand": "hugo --minify",
+  "outputDirectory": "public"
+}

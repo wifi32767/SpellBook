@@ -1,0 +1,91 @@
+{{ define "main" }}
+
+<header class="td-page-header">
+  <div class="container-fluid td-default-spacing">
+    <div class="row">
+      <div class="col-12">
+        <h1 class="title">{{ .Title }}</h1>
+        {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container-fluid td-default-spacing">
+  <div class="row">
+    <div class="col-12">
+      <div class="td-content">
+        <!-- Docsy 风格的标签渲染 -->
+        <div class="row mb-4">
+          <div class="col-12">
+            {{/* 作品标签 */}}
+            {{- if .Params.work_tags -}}
+            <div class="mb-3">
+              <span class="text-muted mr-2">作品标签:</span>
+              {{- $workTags := .Params.work_tags -}}
+              {{- if not (reflect.IsSlice $workTags) -}}
+                {{- $workTags = slice $workTags -}}
+              {{- end -}}
+              {{- range $workTags -}}
+                <a href="/tags/{{ . | urlize }}/" class="badge badge-pill bg-primary text-white mr-1">{{ . }}</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
+
+            {{/* 媒介标签 */}}
+            {{- if .Params.medias -}}
+            <div class="mb-3">
+              <span class="text-muted mr-2">媒介:</span>
+              {{- $medias := .Params.medias -}}
+              {{- if not (reflect.IsSlice $medias) -}}
+                {{- $medias = slice $medias -}}
+              {{- end -}}
+              {{- range $medias -}}
+                <a href="/medias/{{ . | urlize }}/" class="badge badge-pill bg-primary text-white mr-1">{{ . }}</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
+            
+            {{/* 原作标签 */}}
+            {{- if .Params.original_works -}}
+            <div class="mb-3">
+              <span class="text-muted mr-2">原作:</span>
+              {{- range .Params.original_works -}}
+                {{- $targetPage := $.Site.GetPage "title" . -}}
+                {{- $link := "" -}}
+                {{- if $targetPage -}}
+                  {{- $link = $targetPage.RelPermalink -}}
+                {{- else -}}
+                  {{- $link = printf "/works/%s/" (. | urlize) -}}
+                {{- end -}}
+                <a href="{{ $link }}" class="badge badge-pill bg-secondary text-white mr-1 {{ if not $targetPage }}opacity-60{{ end }}">{{ . }}</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
+            
+            {{/* 相关作品标签 */}}
+            {{- if .Params.related_works -}}
+            <div class="mb-3">
+              <span class="text-muted mr-2">相关作品:</span>
+              {{- range .Params.related_works -}}
+                {{- $targetPage := $.Site.GetPage "title" . -}}
+                {{- $link := "" -}}
+                {{- if $targetPage -}}
+                  {{- $link = $targetPage.RelPermalink -}}
+                {{- else -}}
+                  {{- $link = printf "/works/%s/" (. | urlize) -}}
+                {{- end -}}
+                <a href="{{ $link }}" class="badge badge-pill bg-info text-white mr-1 {{ if not $targetPage }}opacity-60{{ end }}">{{ . }}</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
+          </div>
+        </div>
+        
+        {{ .Content }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ end }}

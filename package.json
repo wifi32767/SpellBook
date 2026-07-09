@@ -1,0 +1,25 @@
+{
+  "name": "wifi-docsy-example-site",
+  "version": "0.15.1-dev",
+  "description": "Example site that uses Docsy theme for technical documentation.",
+  "scripts": {
+    "_hugo": "hugo --cleanDestinationDir",
+    "_hugo-dev": "npm run _hugo -- -e dev --logLevel info -DFE",
+    "_serve": "npm run _hugo-dev -- --minify serve --renderToMemory",
+    "build": "npm run _hugo",
+    "build:production": "npm run _hugo -- --minify",
+    "serve": "npm run _serve",
+    "clean": "rm -Rf public/* resources",
+    "update:docsy:mod": "hugo mod get -u github.com/google/docsy/theme && hugo mod tidy"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.0",
+    "cross-env": "^10.1.0",
+    "hugo-extended": "0.157.0",
+    "postcss-cli": "^11.0.1",
+    "rtlcss": "^4.3.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
