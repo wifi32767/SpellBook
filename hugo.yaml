@@ -9,7 +9,7 @@ enableRobotsTXT: false
 enableGitInfo: true
 
 taxonomies:
-  spell_tag: spell_tags
+  tag: tags
   level: level
   article_tag: article_tags
 
