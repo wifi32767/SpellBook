@@ -1,0 +1,45 @@
+{{/*
+  参数说明:
+  - sort: 排序方式，可选 "title", "date", "weight", "linktitle"
+  - order: 排序顺序，可选 "asc" (升序) 或 "desc" (降序)
+  - section: 指定从哪里获取页面，可选 "docs", "blog" 等，留空则从当前章节获取
+*/}}
+
+{{ $section := .Get "section" | default "" }}
+{{ $sort := .Get "sort" | default "title" }}
+{{ $order := .Get "order" | default "asc" }}
+
+{{ $pages := slice }}
+{{ if $section }}
+  {{ $pages = where .Site.RegularPages "Section" $section }}
+{{ else }}
+  {{ $pages = .Page.Pages }}
+{{ end }}
+
+{{ if eq $sort "title" }}
+  {{ $pages = sort $pages "Title" $order }}
+{{ else if eq $sort "date" }}
+  {{ $pages = sort $pages "Date" $order }}
+{{ else if eq $sort "weight" }}
+  {{ $pages = sort $pages "Weight" $order }}
+{{ else if eq $sort "linktitle" }}
+  {{ $pages = sort $pages "LinkTitle" $order }}
+{{ else if eq $sort "level" }}
+  {{ $pages = sort $pages "Params.level" $order }}
+{{ else }}
+  {{ $pages = sort $pages $sort $order }}
+{{ end }}
+
+{{ $output := "" }}
+{{ $output = printf "%s%s" $output "<ul>" }}
+{{ range $pages }}
+  {{ $item := printf `<li><a href="%s">%s</a>` .RelPermalink .LinkTitle }}
+  {{ if eq $sort "date" }}
+    {{ $item = printf `%s <span style="font-size:0.9em;color:#888;">(%s)</span>` $item (.Date.Format "2006-01-02") }}
+  {{ end }}
+  {{ $item = printf "%s</li>" $item }}
+  {{ $output = printf "%s%s" $output $item }}
+{{ end }}
+{{ $output = printf "%s%s" $output "</ul>" }}
+
+{{ $output | safeHTML }}
