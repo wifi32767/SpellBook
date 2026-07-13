@@ -111,3 +111,9 @@ menu:
     - name: 首页
       url: /
       weight: 1
+    - name: 图鉴
+      url: /spells/
+      weight: 2
+    - name: 文章
+      url: /articles/
+      weight: 3
