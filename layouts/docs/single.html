@@ -62,6 +62,25 @@
             </div>
             {{- end -}}
 
+            {{/* 起始年份 */}}
+            {{- if .Params.start_year -}}
+            <div class="mb-3">
+              <span class="text-muted mr-2">起始年份:</span>
+              {{- range .Params.start_year -}}
+                <a class="badge badge-pill bg-info text-white mr-1">{{ . }}</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
+
+            {{/* 记录年份 */}}
+            {{- if .Params.record_year -}}
+            <div class="mb-3">
+              <span class="text-muted mr-2">记录年份:</span>
+              {{- range .Params.record_year -}}
+                <a class="badge badge-pill bg-info text-white mr-1">{{ . }}</a>
+              {{- end -}}
+            </div>
+            {{- end -}}
           </div>
         </div>
         

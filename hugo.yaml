@@ -10,6 +10,8 @@ enableGitInfo: true
 
 taxonomies:
   tag: tags
+  work: works
+  character: characters
   level: level
   article_tag: article_tags
 
