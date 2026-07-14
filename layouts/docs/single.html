@@ -81,9 +81,23 @@
               {{- end -}}
             </div>
             {{- end -}}
+
+            {{/* level 显示名 */}}
+            {{- if .Params.level -}}
+            <div class="mb-3">
+              {{ $levels := .Site.Data.level | default slice }}
+              <span class="text-muted mr-2">等级:</span>
+              {{- $level := index (where $levels "id" .Params.level) 0 -}}
+              {{- if $level -}}
+                <a href="/level/{{ .Params.level | urlize }}" class="badge badge-pill bg-info text-white mr-1">{{ $level.name }}</a>
+              {{- else -}}
+                <span class="badge badge-pill bg-secondary text-white mr-1">未知 ({{ .Params.level }})</span>
+              {{- end -}}
+            </div>
+            {{- end -}}
+            
           </div>
         </div>
-        
         {{ .Content }}
       </div>
     </div>
