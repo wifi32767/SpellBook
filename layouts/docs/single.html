@@ -91,7 +91,7 @@
               {{- if $level -}}
                 <a href="/level/{{ .Params.level | urlize }}" class="badge badge-pill bg-info text-white mr-1">{{ $level.name }}</a>
               {{- else -}}
-                <span class="badge badge-pill bg-secondary text-white mr-1">未知 ({{ .Params.level }})</span>
+                <span class="badge badge-pill bg-secondary text-white mr-1">未评级 ({{ .Params.level }})</span>
               {{- end -}}
             </div>
             {{- end -}}
