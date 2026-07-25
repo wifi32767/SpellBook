@@ -1,6 +1,6 @@
 ---
 date: '2026-07-25T14:56:39+08:00'
-draft: true
+draft: false
 title: 'KG狮子'
 type: docs
 weight: 60
@@ -18,6 +18,10 @@ related_works:
   - JOJO的奇妙冒险
   - Cookie
 ---
+
+> 能被预测到的不幸并非不幸
+> 那是「可以被回避的风险」
+> —— 《ICG的奇妙冒险》第三话06:58
 
 ## K·G狮子（K·G Lion）
 
