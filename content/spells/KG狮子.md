@@ -5,6 +5,10 @@ title: 'KG狮子'
 type: docs
 weight: 60
 level: 5
+start_year:
+  - 2023
+record_year:
+  - 2023
 tags:
   - 替身
   - 使魔
