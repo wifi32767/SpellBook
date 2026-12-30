@@ -1,4 +1,4 @@
-baseURL: https://example.docsy.dev
+baseURL: https://wifi32767.github.io/SpellBook/
 title: wifi的魔法书
 description: 术式与道具
 contentDir: content
@@ -41,7 +41,7 @@ imaging:
 
 languages:
   zh:
-    languageName: 中文
+    label: 中文
     title: wifi的魔法书
     params:
       description: 术式与道具
@@ -103,7 +103,7 @@ security:
 module:
   hugoVersion:
     extended: true
-    min: 0.157.0
+    min: 0.158.0
   imports:
     - path: github.com/google/docsy/theme
       disable: false
